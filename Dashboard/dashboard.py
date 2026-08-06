@@ -749,9 +749,12 @@ with tab_llm:
         "Clinical Insight panel apply, and the model's response can be wrong."
     )
     st.caption(
-        "Requires an Ollama server reachable at the host below. In this "
-        "hosted demo that means your own laptop, on the same network, "
-        "running `ollama serve` -- not a public LLM endpoint."
+        "Requires an Ollama server reachable over the internet at the host "
+        "below -- the request is made from this app's server, not your "
+        "browser, so a model running on your own laptop only works if it's "
+        "exposed via a public tunnel (e.g. ngrok). In this hosted demo, "
+        "this tab is best shown live on the presenter's laptop (running "
+        "the dashboard locally) rather than through the QR-code link."
     )
 
     col1, col2 = st.columns(2)
