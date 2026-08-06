@@ -43,7 +43,7 @@ DEFAULT_NORMATIVE_POOL_SIZE = 8
 DEFAULT_COHERENCE_RELIABLE_EPOCH_SEC = 5.0  # multitaper needs ~5 cycles at the lowest band edge (1 Hz)
 
 
-st.set_page_config(page_title="EEG Biomarker Dashboard", layout="wide")
+st.set_page_config(page_title="EEG Biomarker Dashboard", page_icon="🧠", layout="wide")
 
 
 # ---------------------------------------------------------------
@@ -286,6 +286,11 @@ st.sidebar.header("Recording")
 subject = st.sidebar.number_input("Subject", min_value=1, max_value=109, value=1, step=1)
 run = st.sidebar.number_input("Run", min_value=1, max_value=14, value=1, step=1)
 st.sidebar.caption(f"Run {run}: {RUN_LABELS.get(run, 'Unknown run')}")
+if subject in (88, 89, 92, 100):
+    st.sidebar.caption(
+        "⚠️ This subject has a known data issue in the EEGBCI dataset "
+        "(mislabeled or mistimed annotations) — pick another for a clean demo."
+    )
 
 st.sidebar.header("Epoching")
 resting_state = is_resting_state_run(run)
@@ -344,6 +349,12 @@ literature_results_common = literature_comparison_insight(clean_summary)
 # HEADER
 # ---------------------------------------------------------------
 st.title("EEG Biomarker Pipeline — Dashboard")
+st.markdown(
+    "Built by **Omar Madini** — an end-to-end pipeline for EEG signal-quality "
+    "checks, preprocessing, spectral/connectivity biomarkers, and "
+    "literature-referenced clinical insight. "
+    "[View source on GitHub](https://github.com/OmarMad3/eeg-biomarker-system)"
+)
 st.caption(
     f"Subject {subject}, Run {run} ({RUN_LABELS.get(run, 'Unknown run')}) · "
     f"Condition: {condition_label_display} · Raw vs. preprocessed comparison"

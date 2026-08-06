@@ -97,6 +97,3 @@ def run_llm_analysis(feature_report, model=DEFAULT_MODEL, host=DEFAULT_HOST):
         ],
     )
     return response["message"]["content"]
-
-print(run_llm_analysis)
-print(build_feature_report)
