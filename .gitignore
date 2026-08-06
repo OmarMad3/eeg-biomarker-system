@@ -1,0 +1,17 @@
+eeg_env/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+eeg_data/
+mne_data/
+neurolm_checkpoints/
+
+.streamlit/secrets.toml
+
+.vscode/
+.agents/
+.claude/
+simulation_for__omar_revised (1).py
