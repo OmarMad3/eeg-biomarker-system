@@ -349,12 +349,6 @@ literature_results_common = literature_comparison_insight(clean_summary)
 # HEADER
 # ---------------------------------------------------------------
 st.title("EEG Biomarker Pipeline — Dashboard")
-st.markdown(
-    "Built by **Omar Madini** — an end-to-end pipeline for EEG signal-quality "
-    "checks, preprocessing, spectral/connectivity biomarkers, and "
-    "literature-referenced clinical insight. "
-    "[View source on GitHub](https://github.com/OmarMad3/eeg-biomarker-system)"
-)
 st.caption(
     f"Subject {subject}, Run {run} ({RUN_LABELS.get(run, 'Unknown run')}) · "
     f"Condition: {condition_label_display} · Raw vs. preprocessed comparison"
