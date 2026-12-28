@@ -1,7 +1,14 @@
+import os
+
 import ollama
 
-DEFAULT_MODEL = "llama3.1:8b"
-DEFAULT_HOST = "http://localhost:11434"
+CLOUD_HOST = "https://ollama.com"
+
+# With LLM_CLOUD_KEY set (Streamlit Cloud secret), default to Ollama's hosted
+# API. Without it (your laptop), default to the local Ollama server.
+USE_CLOUD = bool(os.environ.get("LLM_CLOUD_KEY"))
+DEFAULT_HOST = CLOUD_HOST if USE_CLOUD else "http://localhost:11434"
+DEFAULT_MODEL = "gpt-oss:20b" if USE_CLOUD else "llama3.1:8b"
 
 SYSTEM_PROMPT = (
     "You are assisting a researcher reviewing quantitative EEG features "
@@ -88,7 +95,13 @@ def run_llm_analysis(feature_report, model=DEFAULT_MODEL, host=DEFAULT_HOST):
     dashboard) are expected to catch and display these rather than this
     module swallowing them silently.
     """
-    client = ollama.Client(host=host)
+    # Only ever send the key to ollama.com: the host box is editable by visitors.
+    # Don't rename it to OLLAMA_API_KEY -- the ollama library automatically sends
+    # a variable with that name to whatever host is entered.
+    headers = {}
+    if host.strip().rstrip("/") == CLOUD_HOST and os.environ.get("LLM_CLOUD_KEY"):
+        headers["Authorization"] = f"Bearer {os.environ['LLM_CLOUD_KEY']}"
+    client = ollama.Client(host=host.strip(), headers=headers)
     response = client.chat(
         model=model,
         messages=[

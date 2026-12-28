@@ -737,20 +737,12 @@ with tab_llm:
     st.header("LLM Analysis")
     st.warning(
         "Sends the extracted feature summary below (numbers only, never raw "
-        "EEG) to a locally running Llama-3.1-8B-Instruct model (via Ollama) "
-        "for a plain-language read of the pipeline's output. Nothing leaves "
-        "this machine. Not a diagnostic tool -- the same caveats as the "
+        "EEG) to the Ollama host and model selected below for a "
+        "plain-language read of the pipeline's output. With a localhost host "
+        "nothing leaves the machine running this app; with any other host the "
+        "summary is sent to that server. Not a diagnostic tool -- the same caveats as the "
         "Clinical Insight panel apply, and the model's response can be wrong."
     )
-    st.caption(
-        "Requires an Ollama server reachable over the internet at the host "
-        "below -- the request is made from this app's server, not your "
-        "browser, so a model running on your own laptop only works if it's "
-        "exposed via a public tunnel (e.g. ngrok). In this hosted demo, "
-        "this tab is best shown live on the presenter's laptop (running "
-        "the dashboard locally) rather than through the QR-code link."
-    )
-
     col1, col2 = st.columns(2)
     host = col1.text_input(
         "Ollama host",
@@ -782,7 +774,7 @@ with tab_llm:
     )
 
     if st.button("Run LLM analysis", icon=":material/psychology:"):
-        with st.spinner("Calling local Llama model via Ollama..."):
+        with st.spinner("Calling the model via Ollama..."):
             try:
                 analysis = run_llm_analysis(report_text, model=model, host=host)
                 st.session_state["llm_analysis_result"] = analysis
@@ -790,8 +782,8 @@ with tab_llm:
             except Exception as e:
                 st.session_state["llm_analysis_result"] = None
                 st.session_state["llm_analysis_error"] = (
-                    f"{e} — is Ollama running ('ollama serve' or 'brew services start ollama') "
-                    f"with the model pulled ('ollama pull {model}')?"
+                    f"{e} (host: {host}, model: {model}). Note that 'localhost' means the "
+                    "machine running this app, not the one running your browser."
                 )
 
     if st.session_state.get("llm_analysis_error"):
